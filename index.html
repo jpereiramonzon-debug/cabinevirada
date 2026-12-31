@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cabine da Virada | IEQ Mallet</title>
+<meta name="description" content="Faça quatro fotos com a sua família e guarde a lembrança da virada na IEQ Mallet.">
+<meta name="theme-color" content="#fbf8f1">
+<meta property="og:title" content="Cabine da Virada | IEQ Mallet">
+<meta property="og:description" content="Quatro poses, quatro símbolos, uma lembrança da virada.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fontes/archivo-larga.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/fraunces-italica.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body data-tela="inicio">
+
+<main id="inicio" class="tela">
+  <div class="saida">
+    <div class="fenda" aria-hidden="true"></div>
+    <div class="trilho"><img id="modelo" alt="Modelo da foto: a cruz, a pomba, o cálice e a coroa no lugar das quatro fotos"></div>
+  </div>
+  <div class="convite">
+    <p class="ano ouro" aria-hidden="true"></p>
+    <h1><span class="ouro">Cabine</span> <em>da virada</em></h1>
+    <p class="texto">Quatro poses, uma para cada símbolo da Quadrangular. No final, a sua lembrança da virada sai pronta.</p>
+    <div class="botoes">
+      <button class="principal" id="entrar">Entrar na cabine</button>
+      <button class="secundario" id="escolher">Usar fotos do celular</button>
+    </div>
+    <p class="nota">As fotos ficam só no seu aparelho. <a href="https://www.instagram.com/ieqmallet/">@ieqmallet</a></p>
+  </div>
+</main>
+
+<main id="cabine" class="tela" hidden>
+  <div class="visor">
+    <video id="video" playsinline muted autoplay></video>
+    <p class="pose" id="pose" aria-live="polite"></p>
+    <p class="contagem" id="contagem" aria-hidden="true"></p>
+  </div>
+  <ol class="feitas" id="feitas" aria-label="Fotos feitas"></ol>
+  <div class="comandos">
+    <button class="secundario" id="voltar">Voltar</button>
+    <button class="principal" id="comecar">Começar</button>
+    <button class="secundario" id="virar">Virar câmera</button>
+  </div>
+</main>
+
+<main id="resultado" class="tela" hidden>
+  <div class="saida">
+    <div class="fenda"><span id="estado">Revelando</span></div>
+    <div class="trilho"><img id="foto" alt="Sua lembrança da virada com as quatro fotos"></div>
+  </div>
+  <div class="ajustes" id="ajustes">
+    <h2 class="ouro" id="titulo" tabindex="-1">Ficou linda!</h2>
+    <fieldset><legend>Moldura</legend><div class="opcoes" id="op-moldura"></div></fieldset>
+    <fieldset><legend>Versículo</legend><div class="opcoes" id="op-verso"></div></fieldset>
+    <fieldset><legend>Formato</legend><div class="opcoes" id="op-formato"></div></fieldset>
+    <div class="botoes">
+      <button class="principal" id="compartilhar">Compartilhar</button>
+      <button class="secundario" id="salvar">Salvar foto</button>
+      <button class="secundario" id="outra">Tirar outra</button>
+    </div>
+  </div>
+</main>
+
+<div class="clarao" id="clarao" aria-hidden="true"></div>
+<div class="aviso" id="aviso" role="alert" hidden><p></p><button class="secundario">Fechar</button></div>
+<input type="file" id="arquivos" accept="image/*" multiple hidden>
+<script src="config.js"></script>
+<script src="cabine.js"></script>
+</body>
+</html>
