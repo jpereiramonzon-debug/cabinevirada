@@ -3,7 +3,7 @@ const CONFIG = {
   ano: '2027',
   igreja: 'IEQ Mallet',
   instagram: '@ieqmallet',
-  segundosPorFoto: 3,
+  segundosPorFoto: 4,
   // Uma pose por símbolo, na mesma ordem do emblema:
   // cruz e pomba em cima, cálice e coroa embaixo.
   poses: [
