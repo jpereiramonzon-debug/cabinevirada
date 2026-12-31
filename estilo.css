@@ -72,7 +72,7 @@ h1 em{font:italic 300 min(9.6vw,6svh)/1.05 Fraunces,serif;letter-spacing:-.02em;
 .texto{margin-top:10px;max-width:36ch;color:var(--suave);text-wrap:balance}
 .botoes{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
 .nota{margin-top:18px;font-size:14px;color:var(--suave)}
-.nota a{display:inline-block;padding:6px 0}
+.nota a{display:inline-block;padding:8px 12px;font-size:16px;font-weight:600}
 
 /* cabine: tela clara de propósito, ilumina o rosto no escuro */
 #cabine{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding-top:max(16px,env(safe-area-inset-top));background:#fffdf8}
