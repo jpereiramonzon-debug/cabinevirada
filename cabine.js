@@ -19,7 +19,6 @@ const MOLDURAS = {
   cores:   { nome: 'Quatro cores', papel: '#fdfaf3', texto: '#6d5a36', verso: '#8f5f14', ouro: ['#8f5f14', '#c18a2a', '#e6c06c', '#b98125', '#94630f'], colorida: true },
 };
 const L = 1200, A = 1800, MARGEM = 60, VAO = 28, CW = 526, CH = 700;
-const CELULAS = [0, 1, 2, 3].map(i => ({ x: MARGEM + (i % 2) * (CW + VAO), y: MARGEM + (i >> 1) * (CH + VAO) }));
 
 function novoCanvas(w, h) {
   const c = document.createElement('canvas');
@@ -48,22 +47,24 @@ function ajusta(g, texto, fonte, max, largura) {
   return t;
 }
 
-function desenhaFolha(fotos, moldura, verso) {
-  const c = novoCanvas(L, A), g = c.getContext('2d'), m = MOLDURAS[moldura];
+// soEmblema: quadros quadrados e sem rodapé, para os símbolos ficarem grandes no celular
+function desenhaFolha(fotos, moldura, verso, soEmblema) {
+  const ch = soEmblema ? CW : CH, alto = soEmblema ? L : A;
+  const c = novoCanvas(L, alto), g = c.getContext('2d'), m = MOLDURAS[moldura];
   g.fillStyle = m.papel;
-  g.fillRect(0, 0, L, A);
+  g.fillRect(0, 0, L, alto);
 
-  CELULAS.forEach(({ x, y }, i) => {
-    const s = CONFIG.poses[i].simbolo;
-    if (fotos) { g.drawImage(fotos[i], x, y, CW, CH); return; }
+  CONFIG.poses.forEach(({ simbolo: s }, i) => {
+    const x = MARGEM + (i % 2) * (CW + VAO), y = MARGEM + (i >> 1) * (ch + VAO);
+    if (fotos) { g.drawImage(fotos[i], x, y, CW, ch); return; }
     // modelo da página inicial: o símbolo no lugar da foto
     g.fillStyle = CORES[s];
-    g.fillRect(x, y, CW, CH);
-    simbolo(g, s, x + CW / 2, y + CH / 2, 500, '#fffaf0');
+    g.fillRect(x, y, CW, ch);
+    simbolo(g, s, x + CW / 2, y + ch / 2, soEmblema ? 520 : 500, '#fffaf0');
   });
 
   // a cruz de linhas do emblema, entre as quatro fotos
-  const mx = L / 2, my = MARGEM + CH + VAO / 2, base = MARGEM + 2 * CH + VAO;
+  const mx = L / 2, my = MARGEM + ch + VAO / 2, base = MARGEM + 2 * ch + VAO;
   g.fillStyle = metal(g, m, MARGEM, MARGEM, L - 2 * MARGEM, base);
   g.fillRect(mx - 2, MARGEM, 4, base - MARGEM);
   g.fillRect(MARGEM, my - 2, L - 2 * MARGEM, 4);
@@ -78,6 +79,8 @@ function desenhaFolha(fotos, moldura, verso) {
     simbolo(g, p.simbolo, mx + dx, my + dy, 76, m.colorida || !fotos ? CORES[p.simbolo] : metalDoSimbolo(g, m));
   });
 
+  if (soEmblema) return c;
+
   // rodapé: ano à esquerda, versículo à direita
   g.textBaseline = 'alphabetic';
   g.textAlign = 'left';
@@ -89,8 +92,8 @@ function desenhaFolha(fotos, moldura, verso) {
   const maior = v.linhas.reduce((a, b) => (a.length > b.length ? a : b)).toUpperCase();
   const t = ajusta(g, maior, '800 $px "Archivo Larga"', 60, largura);
   g.fillStyle = m.verso;
-  const passo = t * 1.04, alto = passo * v.linhas.length + 42;
-  let y = 1638 - alto / 2 + t * .8;
+  const passo = t * 1.04, altura = passo * v.linhas.length + 42;
+  let y = 1638 - altura / 2 + t * .8;
   v.linhas.forEach(l => { g.fillText(l.toUpperCase(), x, y); y += passo; });
   g.font = '500 27px Archivo';
   g.fillStyle = m.texto;
@@ -323,5 +326,15 @@ document.addEventListener('visibilitychange', () => {
   else if (!document.hidden && !$('cabine').hidden && !fluxo) preparaCabine();
 });
 
-document.querySelector('.ano').textContent = CONFIG.ano;
-fontes.then(() => { $('modelo').src = desenhaFolha(null, 'dourada', 0).toDataURL('image/jpeg', .9); });
+/* o ano velho cai no lugar; depois o número novo cai em cima e esmaga o antigo */
+const velho = String(CONFIG.ano - 1);
+document.querySelector('.ano').innerHTML = [...CONFIG.ano].map((n, i) => n === velho[i]
+  ? `<span style="--i:${i}"><b class="cai">${n}</b></span>`
+  : `<span style="--i:${i}"><b class="cai velho"><b class="esmaga">${velho[i]}</b></b><b class="novo">${n}</b></span>`).join('');
+
+fontes.then(async () => {
+  $('modelo-celular').srcset = desenhaFolha(null, 'dourada', 0, true).toDataURL('image/jpeg', .9);
+  $('modelo').src = desenhaFolha(null, 'dourada', 0).toDataURL('image/jpeg', .9);
+  await $('modelo').decode().catch(() => {});
+  $('inicio').classList.add('pronto'); // só agora as animações começam
+});
