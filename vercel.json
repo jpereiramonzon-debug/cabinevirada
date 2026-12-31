@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/:caminho*",
+      "has": [{ "type": "host", "value": "cabinevirada.vercel.app" }],
+      "destination": "https://www.ieqmallet.com.br/:caminho*",
+      "permanent": false
+    }
+  ]
+}
