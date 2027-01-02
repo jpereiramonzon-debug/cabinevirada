@@ -9,18 +9,7 @@
           "value": "cabinevirada.vercel.app"
         }
       ],
-      "destination": "https://www.ieqmallet.com.br/",
-      "permanent": false
-    },
-    {
-      "source": "/:caminho*",
-      "has": [
-        {
-          "type": "host",
-          "value": "cabinevirada.vercel.app"
-        }
-      ],
-      "destination": "https://www.ieqmallet.com.br/:caminho*",
+      "destination": "/cabine",
       "permanent": false
     }
   ]
